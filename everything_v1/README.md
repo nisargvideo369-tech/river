@@ -11,8 +11,7 @@ has no evidence), and persists everything to disk.
 
 ## Requirements
 
-- Python 3.12 (the code uses only the standard library and is written for 3.12;
-  it was also executed under Python 3.11.2 during development — see Limitations).
+- Python 3.12 is the target. The code was verified on Python 3.11.2 (see Limitations).
 - `pytest` (only for the test suite).
 
 ## Installation
@@ -78,14 +77,17 @@ Knowledge is loaded automatically at start-up from `data/knowledge.json` (overri
    key verbs, and the matching facts are retrieved and ranked by confidence × evidence.
    There are no stored answers: every answer is assembled from current stored facts.
 7. **Intent classifier** — an incremental multinomial naive-Bayes classifier
-   (`IntentClassifier`) learns one labelled example at a time. It is implemented and tested,
-   but the current `ASK` router is rule-based (see Limitations).
+   (`IntentClassifier`) learns one labelled example at a time. It is implemented and
+   unit-tested, but it is **not** used by `ASK`. Reason: `ASK` already falls back to
+   "all facts about any linked entity", so a classifier would only run in cases where no
+   entity is linked and there is nothing to retrieve. Wiring it in would add no answers.
+   Routing stays rule-based in V1.
 8. **Persistence** — the full model state (facts, sources, evidence, patterns, classifier,
    counters) is written as JSON. Restarting the program and loading the file restores it.
 
 ## Tests
 
-`pytest` runs the 13 tests in `tests/test_everything.py`, which map to the required checks:
+`pytest` runs 20 tests: 13 in `tests/test_everything.py` (the required checks below) and 7 in `tests/test_terminal.py` (the REPL and CLI commands, run for real through stdin and subprocess).
 
 | # | Requirement | Test |
 |---|---|---|
@@ -126,8 +128,9 @@ python3 -m pytest          # or: ./launch.sh test
 - **Contradictions are detected only for predicates listed in `EXCLUSIVE_PREDICATES`.**
   Conflicting facts for other predicates are both kept and not flagged.
 - **Question understanding is rule-based.** The `ASK` router uses hand-written wh-word and
-  verb rules. The naive-Bayes intent classifier is implemented and tested but is not yet
-  wired into `ASK`.
+  verb rules. The naive-Bayes intent classifier is implemented and tested but is not used
+  by `ASK` (see point 7 above). Learning to route paraphrases needs a proper, labelled
+  question set, which V1 does not have.
 - **Entity linking is string-based.** Pronouns, coreference ("it", "he") and synonyms are
   not resolved.
 - **Confidence is a heuristic** (evidence count), not a calibrated probability.
@@ -135,8 +138,10 @@ python3 -m pytest          # or: ./launch.sh test
   writer wins.
 - **Memory** is held in Python dicts and grows with the knowledge base; it is suitable for
   thousands to low hundreds of thousands of facts on a laptop, not for web-scale corpora.
-- **Development environment:** the code was tested with Python 3.11.2 in this sandbox
-  (Python 3.12 was not available). It uses only features available in 3.11+.
+- **Python version:** all tests were run on Python 3.11.2. Python 3.12 could not be
+  installed in the development sandbox (the interpreter download was blocked by a TLS
+  error), so 3.12 compatibility is expected but not verified. The code uses only
+  standard-library features available in 3.11+.
 
 ## Files
 
@@ -146,10 +151,12 @@ everything_v1/
 ├── README.md
 ├── requirements.txt         pytest only
 ├── pytest.ini
+├── .gitignore
 ├── launch.sh                launcher
 ├── sample_data/
 │   └── training_corpus.txt  sample training text
 ├── tests/
-│   └── test_everything.py   automated test suite
+│   ├── test_everything.py   engine tests (13)
+│   └── test_terminal.py     REPL and CLI tests (7)
 └── data/                    runtime knowledge file lives here (knowledge.json)
 ```

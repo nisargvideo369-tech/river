@@ -1,0 +1,7 @@
+# runtime knowledge written by the program
+data/knowledge.json
+# python / test caches
+__pycache__/
+*.pyc
+.pytest_cache/
+.venv/
