@@ -1,0 +1,13 @@
+# EVERYTHING V1 - runtime & test dependencies
+#
+# The CORE engine (everything.py) uses ONLY the Python standard library,
+# so there are NO required third-party runtime dependencies. The system runs
+# fully offline on CPU with low memory and no external AI API.
+#
+# The only external dependency is pytest, used to run the automated test suite:
+#   python -m pytest tests/
+#
+# (River and NetworkX were studied as technical references for online/incremental
+#  learning and graph representation; their algorithms are re-implemented inline
+#  in everything.py, so they are NOT runtime dependencies.)
+pytest>=7.0

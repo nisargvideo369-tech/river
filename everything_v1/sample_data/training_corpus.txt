@@ -1,0 +1,12 @@
+France is a country. Paris is the capital of France. The Eiffel Tower is in Paris. Paris is in France.
+France is in Europe. The Louvre is in Paris. The Seine river flows through Paris.
+Einstein developed the theory of relativity. The theory of relativity was developed by Einstein.
+Einstein was born in Germany. Einstein won the Nobel Prize in Physics.
+Newton was born in England. Newton developed the laws of motion. Newton discovered calculus.
+The Sun is a star. The Sun is in the solar system. The Earth orbits the Sun.
+The Earth is a planet. Mars is a planet. Jupiter is a planet.
+Alice and Bob are researchers. Alice works with Bob. Alice and Bob published a paper.
+Alice and Bob won an award. Alice and Bob teach a class. Alice and Bob lead a lab.
+India is a country. New Delhi is the capital of India. The Ganges river flows through India.
+Python is a programming language. Python was created by Guido van Rossum.
+Guido van Rossum created Python. Linux is an operating system. Linux was created by Linus Torvalds.
